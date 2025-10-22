@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aviator Predictor VPN — Premium Signals</title>
+    <meta name="description" content="Aviator Predictor VPN: Get premium signals and predictions. Connect securely and receive exclusive aviator predictions." />
+
+    <style>
+      :root {
+        --bg-0: #1a0a0a;
+        --bg-1: #2a0e0e;
+        --bg-2: #3d1616;
+        --text-0: #fce8e8;
+        --text-1: #d9b8b8;
+        --muted: #b37d7d;
+        --accent: #ff4c4c;
+        --accent-2: #ff6b6b;
+        --success: #35e6a9;
+        --danger: #ff477e;
+        --warning: #ffb703;
+        --shadow: 0 10px 30px rgba(0,0,0,0.45), 0 2px 10px rgba(0,0,0,0.35);
+        --radius-lg: 16px;
+        --radius: 12px;
+        --radius-sm: 8px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        min-height: 100vh;
+        background: radial-gradient(1200px 700px at 20% -10%, rgba(255,76,76,0.2), transparent 60%),
+                    radial-gradient(1200px 700px at 120% 10%, rgba(255,107,107,0.2), transparent 60%),
+                    linear-gradient(180deg, var(--bg-0), var(--bg-1) 35%, var(--bg-2));
+        color: var(--text-0);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      /* Header */
+      .header {
+        padding: 20px;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(10,14,24,0.75), rgba(10,14,24,0.35));
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: conic-gradient(from 240deg, rgba(255,76,76,0.95), rgba(255,107,107,0.95));
+        box-shadow: 0 8px 24px rgba(255,76,76,0.45), 0 0 0 2px rgba(255,255,255,0.06) inset;
+        display: grid;
+        place-items: center;
+      }
+
+      .logo svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      /* Main Container */
+      .container {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      /* Main Card */
+      .main-card {
+        background: linear-gradient(180deg, rgba(7,11,20,0.9), rgba(12,18,32,0.9));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        padding: 32px;
+      }
+
+      .card-title {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--accent);
+        margin-bottom: 8px;
+        text-shadow: 0 0 20px rgba(76,201,255,0.3);
+      }
+
+      .card-subtitle {
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 32px;
+      }
+
+      /* Form Fields */
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-1);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: rgba(15,22,40,0.8);
+        border: 1px solid rgba(255,255,255,0.12);
+        color: var(--text-0);
+        font-size: 15px;
+        transition: all 0.2s;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(255,76,76,0.1);
+      }
+
+      .form-input::placeholder {
+        color: var(--muted);
+        opacity: 0.6;
+      }
+
+      /* Big Connect Button */
+      .connect-button {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ff4c4c, #e03030);
+        border: 4px solid rgba(255,76,76,0.6);
+        color: #fff;
+        font-weight: 900;
+        font-size: 24px;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        box-shadow: 0 20px 50px rgba(255,76,76,0.5), inset 0 2px 0 rgba(255,255,255,0.25);
+        transition: all 0.3s;
+        margin: 32px auto;
+        display: block;
+        text-transform: uppercase;
+      }
+
+      .connect-button:hover:not(:disabled) {
+        transform: scale(1.05);
+        box-shadow: 0 25px 60px rgba(255,76,76,0.6), inset 0 2px 0 rgba(255,255,255,0.35);
+      }
+
+      .connect-button:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      .connect-button:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .connect-button.connected {
+        background: linear-gradient(145deg, #35e6a9, #2bc993);
+        border-color: rgba(53,230,169,0.6);
+        box-shadow: 0 20px 50px rgba(53,230,169,0.5), inset 0 2px 0 rgba(255,255,255,0.25);
+      }
+
+      .connect-button.failed {
+        background: linear-gradient(145deg, #ff477e, #e03865);
+        border-color: rgba(255,71,126,0.6);
+        box-shadow: 0 20px 50px rgba(255,71,126,0.5), inset 0 2px 0 rgba(255,255,255,0.25);
+      }
+
+      /* Status Messages */
+      .status-message {
+        text-align: center;
+        padding: 16px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: none;
+        animation: slideDown 0.3s ease;
+      }
+
+      .status-message.show {
+        display: block;
+      }
+
+      .status-connecting {
+        background: linear-gradient(180deg, rgba(255,76,76,0.15), rgba(255,76,76,0.05));
+        border: 1px solid rgba(255,76,76,0.3);
+        color: var(--accent);
+      }
+
+      .status-failed {
+        background: linear-gradient(180deg, rgba(255,71,126,0.15), rgba(255,71,126,0.05));
+        border: 1px solid rgba(255,71,126,0.3);
+        color: var(--danger);
+      }
+
+      /* Warning Box */
+      .warning-box {
+        background: linear-gradient(180deg, rgba(255,183,3,0.12), rgba(255,183,3,0.06));
+        border: 1px solid rgba(255,183,3,0.45);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 24px 0;
+        display: none;
+      }
+
+      .warning-box.show {
+        display: block;
+        animation: slideDown 0.3s ease;
+      }
+
+      .warning-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--warning);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .warning-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .warning-text {
+        color: var(--text-1);
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      /* Subscription Section */
+      .subscription-section {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 24px 0;
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: var(--text-0);
+        text-align: center;
+      }
+
+      .plan-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .plan-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+
+      .plan-item:hover {
+        background: rgba(255,255,255,0.05);
+        border-color: var(--accent);
+      }
+
+      .plan-duration {
+        color: var(--text-1);
+        font-weight: 600;
+      }
+
+      .plan-price {
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 18px;
+      }
+
+      /* Payment Button */
+      .pay-button {
+        width: 100%;
+        padding: 16px 20px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #ffb703, #ff9f1a);
+        border: 1px solid rgba(255,183,3,0.65);
+        color: #1b1202;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(255,183,3,0.3), inset 0 1px 0 rgba(255,255,255,0.35);
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+        margin-top: 12px;
+      }
+
+      .pay-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px rgba(255,183,3,0.4), inset 0 1px 0 rgba(255,255,255,0.35);
+      }
+
+      .pay-button:active {
+        transform: translateY(0);
+      }
+
+      /* Payment Info */
+      .payment-info {
+        background: rgba(255,76,76,0.08);
+        border: 1px solid rgba(255,76,76,0.25);
+        border-radius: 10px;
+        padding: 16px;
+        margin-top: 16px;
+        text-align: center;
+      }
+
+      .payment-methods {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .payment-method {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+      }
+
+      .payment-method-title {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .payment-method-value {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-0);
+        word-break: break-all;
+      }
+
+      /* Free Connection Box */
+      .free-connection-box {
+        background: linear-gradient(180deg, rgba(53,230,169,0.15), rgba(53,230,169,0.05));
+        border: 1px solid rgba(53,230,169,0.4);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 24px 0;
+      }
+
+      .free-connection-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--success);
+        margin-bottom: 12px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .free-connection-text {
+        color: var(--text-1);
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .share-link-box {
+        background: rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 8px;
+        padding: 12px;
+        margin: 12px 0;
+        word-break: break-all;
+        text-align: center;
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+        color: var(--accent);
+      }
+
+      .payment-label {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .payment-value {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--accent);
+        font-family: 'Courier New', monospace;
+      }
+
+      /* Spinner */
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 8px;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .footer-logo {
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 12px auto;
+        opacity: 0.5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 13l18-8-8 18-2-7-8-3z" stroke="black" stroke-opacity="0.5" stroke-width="1.5" fill="white" fill-opacity="0.9" />
+          </svg>
+        </div>
+        <span>Aviator Predictor VPN</span>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <div class="main-card">
+        <h1 class="card-title">🎯 AVIATOR PREDICTOR</h1>
+        <p class="card-subtitle">Premium Signal Access • Real-Time Predictions</p>
+
+        <!-- Status Message -->
+        <div id="statusMessage" class="status-message"></div>
+
+        <!-- Input Fields -->
+        <div class="form-group">
+          <label class="form-label">🌍 Country Name</label>
+          <input type="text" id="countryInput" class="form-input" placeholder="e.g., United States, Kenya, Nigeria">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">🎲 Betting Number</label>
+          <input type="text" id="bettingNumberInput" class="form-input" placeholder="e.g., +1234567890">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">🎰 Betting Site</label>
+          <input type="text" id="bettingSiteInput" class="form-input" placeholder="e.g., 1xBet, Betway, SportPesa">
+        </div>
+
+        <!-- Big Connect Button -->
+        <button id="connectBtn" class="connect-button">
+          CONNECT
+        </button>
+
+        <!-- Warning Box (Hidden by default) -->
+        <div id="warningBox" class="warning-box">
+          <div class="warning-title">
+            <svg class="warning-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 20h20L12 2z" stroke="#ffb703" stroke-width="2" fill="none"/>
+              <path d="M12 9v4M12 17h.01" stroke="#ffb703" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            PREMIUM SUBSCRIPTION REQUIRED
+          </div>
+          <p class="warning-text">
+            Connection failed! To receive real-time aviator signals and predictions, you need an active premium subscription. 
+            Pay now to get connected automatically and start receiving winning predictions.
+          </p>
+          <a href="https://wa.me/message/LEOL4FBR2UM7F1" target="_blank" class="pay-button">
+            💬 Contact Admin on WhatsApp
+          </a>
+        </div>
+
+        <!-- Subscription Plans -->
+        <div class="subscription-section">
+          <h2 class="section-title">📋 Subscription Plans</h2>
+          <div class="plan-grid">
+            <div class="plan-item">
+              <span class="plan-duration">10 Days</span>
+              <span class="plan-price">$10</span>
+            </div>
+            <div class="plan-item">
+              <span class="plan-duration">30 Days (1 Month)</span>
+              <span class="plan-price">$30</span>
+            </div>
+            <div class="plan-item">
+              <span class="plan-duration">3 Months</span>
+              <span class="plan-price">$90</span>
+            </div>
+            <div class="plan-item">
+              <span class="plan-duration">6 Months</span>
+              <span class="plan-price">$250</span>
+            </div>
+            <div class="plan-item">
+              <span class="plan-duration">1 Year</span>
+              <span class="plan-price">$500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Information -->
+        <div class="payment-info">
+          <div class="payment-label">💳 Binance Payment ID</div>
+          <div class="payment-value">448703432</div>
+        </div>
+
+        <div class="payment-methods">
+          <div class="payment-method">
+            <div class="payment-method-title">💰 PayPal Payment</div>
+            <div class="payment-method-value">jayeihappy@gmail.com</div>
+          </div>
+          <div class="payment-method">
+            <div class="payment-method-title">📧 Email Contact</div>
+            <div class="payment-method-value">paymentvpn60@gmail.com</div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/message/LEOL4FBR2UM7F1" target="_blank" class="pay-button" style="margin-top: 20px;">
+          📞 Contact Admin to Subscribe
+        </a>
+
+        <!-- Free Connection Offer -->
+        <div class="free-connection-box">
+          <div class="free-connection-title">
+            🎁 GET FREE CONNECTION!
+          </div>
+          <p class="free-connection-text">
+            Share this link with 20 people who play Aviator and send a screenshot to our email or WhatsApp admin to get FREE access!
+          </p>
+          <div class="share-link-box" id="shareLink">
+            https://spidertechnologiesmost750f.github.io/GETAVIATORPREDICTOR4/
+          </div>
+          <button class="pay-button" onclick="copyShareLink()" style="background: linear-gradient(180deg, #35e6a9, #2bc993); color: #fff; margin-top: 12px;">
+            📋 Copy Link to Share
+          </button>
+          <p class="free-connection-text" style="margin-top: 12px; font-size: 12px;">
+            Send screenshot proof to:<br>
+            📧 <strong>paymentvpn60@gmail.com</strong> or<br>
+            💬 <strong>WhatsApp Admin</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="logo footer-logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 13l18-8-8 18-2-7-8-3z" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.3" />
+        </svg>
+      </div>
+      <p>Aviator Predictor VPN © 2025 • Fly Above the Limits</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      (function() {
+        const connectBtn = document.getElementById('connectBtn');
+        const statusMessage = document.getElementById('statusMessage');
+        const warningBox = document.getElementById('warningBox');
+        const countryInput = document.getElementById('countryInput');
+        const bettingNumberInput = document.getElementById('bettingNumberInput');
+        const bettingSiteInput = document.getElementById('bettingSiteInput');
+
+        let connectionState = 'disconnected'; // disconnected, connecting, connected, failed
+
+        function showStatus(message, type) {
+          statusMessage.textContent = message;
+          statusMessage.className = 'status-message show status-' + type;
+        }
+
+        function hideStatus() {
+          statusMessage.className = 'status-message';
+        }
+
+        function showWarning() {
+          warningBox.classList.add('show');
+        }
+
+        function hideWarning() {
+          warningBox.classList.remove('show');
+        }
+
+        connectBtn.addEventListener('click', function() {
+          const country = countryInput.value.trim();
+          const bettingNumber = bettingNumberInput.value.trim();
+          const bettingSite = bettingSiteInput.value.trim();
+
+          // Validate inputs
+          if (!country || !bettingNumber || !bettingSite) {
+            showStatus('⚠️ Please fill in all fields', 'failed');
+            return;
+          }
+
+          if (connectionState === 'disconnected') {
+            // Start connection process
+            connectionState = 'connecting';
+            connectBtn.disabled = true;
+            connectBtn.innerHTML = 'CONNECTING<span class="spinner"></span>';
+            showStatus('🔄 Connecting to Aviator Predictor...', 'connecting');
+            hideWarning();
+
+            // Simulate connecting for 2 seconds
+            setTimeout(function() {
+              // Show connected briefly
+              connectionState = 'connected';
+              connectBtn.className = 'connect-button connected';
+              connectBtn.innerHTML = 'CONNECTED ✓';
+              showStatus('✅ Connected to ' + country + ' server!', 'connecting');
+
+              // Then fail after 1.5 seconds
+              setTimeout(function() {
+                connectionState = 'failed';
+                connectBtn.className = 'connect-button failed';
+                connectBtn.innerHTML = 'FAILED ✗';
+                connectBtn.disabled = false;
+                showStatus('❌ Connection Failed - Premium Subscription Required', 'failed');
+                showWarning();
+
+                // Reset button after 2 seconds
+                setTimeout(function() {
+                  connectionState = 'disconnected';
+                  connectBtn.className = 'connect-button';
+                  connectBtn.innerHTML = 'CONNECT';
+                }, 2000);
+              }, 1500);
+            }, 2000);
+          }
+        });
+
+        // Add some visual feedback on input
+        [countryInput, bettingNumberInput, bettingSiteInput].forEach(function(input) {
+          input.addEventListener('focus', function() {
+            hideStatus();
+          });
+        });
+      })();
+
+      // Copy share link function
+      function copyShareLink() {
+        const shareLink = document.getElementById('shareLink');
+        const linkText = shareLink.textContent;
+        
+        // Try to copy to clipboard
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(linkText).then(function() {
+            alert('✅ Link copied! Share it with 20 Aviator players to get free access!');
+          }).catch(function() {
+            fallbackCopy(linkText);
+          });
+        } else {
+          fallbackCopy(linkText);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          alert('✅ Link copied! Share it with 20 Aviator players to get free access!');
+        } catch (err) {
+          alert('Please manually copy the link: ' + text);
+        }
+        document.body.removeChild(textArea);
+      }
+    </script>
+  </body>
+</html>
